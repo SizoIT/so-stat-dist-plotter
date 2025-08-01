@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<form action="/plot" method="POST" target="plot-frame">
+    <label>Choose a distribution:</label>
+    <select name="distribution" onchange="showFields(this.value)">
+        <option value="normal">Normal</option>
+        <option value="binomial">Binomial</option>
+        <option value="poisson">Poisson</option>
+    </select>
+
+    <div id="normal-fields">
+        <label>Mean (μ):</label><input type="number" step="any" name="mu" value="0">
+        <label>Std Dev (σ):</label><input type="number" step="any" name="sigma" value="1">
+    </div>
+
+    <div id="binomial-fields" style="display:none;">
+        <label>n:</label><input type="number" name="n" value="10">
+        <label>p:</label><input type="number" step="any" name="p" value="0.5">
+    </div>
+
+    <div id="poisson-fields" style="display:none;">
+        <label>λ:</label><input type="number" step="any" name="lam" value="5">
+    </div>
+
+    <button type="submit">Plot Distribution</button>
+</form>
+
+<iframe name="plot-frame" width="100%" height="400px" style="border: none;"></iframe>
+
+<script src="/static/plot.js"></script>
+{% endblock %}
